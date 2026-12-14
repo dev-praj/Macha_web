@@ -510,7 +510,7 @@
     const chips = document.querySelectorAll('.ai-prompt-chip');
     const replyEl = document.getElementById('ai-reply-text');
     const replies = {
-      explain: "Macha AI uses Google's instruction-tuned 4B Gemma 3 model for fast, conversational answers on modest GPU hardware.",
+      explain: "Macha AI uses a compact 4-billion-parameter model for fast, conversational answers on modest GPU hardware.",
       trending: "Live web search looks things up on the web and answers using current information.",
       photo: "Vision inspects the image you share and explains clearly what is in it."
     };
