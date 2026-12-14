@@ -95,9 +95,10 @@ website/
     main.js             # Hero avatar animation, startup greeting sequence
     guide.js            # Guide scroll-spy TOC, client-side search, checklist
   assets/
-    macha-face.svg      # Macha brand logo
-    macha-face.png      # Macha brand logo (raster)
-    avatar-cluster.svg  # Logo cluster (Macha, Cubee, Onee)
+    macha-logo.png      # Current Macha logo
+    macha-face.svg      # Legacy path displaying the current logo
+    macha-face.png      # Square current logo (raster)
+    avatar-cluster.svg  # Legacy path displaying the current Macha logo
     startup/            # Authentic startup assets & wav chimes
     guide/              # Screenshots for guide features
   downloads/

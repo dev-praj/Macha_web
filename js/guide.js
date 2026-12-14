@@ -5,15 +5,18 @@
  * - Interactive Onboarding Checklist with localStorage
  * - Snippet & Command Copy Buttons
  * - Back to Top Smooth Scroll
+ * [RESTYLE] Added Theme Toggle, Mobile Slide-Down Nav, and Staggered Scroll Reveals
  */
 
 const DOWNLOADS = {
-  windows: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.exe',
-  android: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.apk',
+  windows: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.exe',
+  android: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.apk',
   releases: 'https://github.com/dev-praj/Macha_by_Prajwal/releases'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
+  initMobileNav();
   initDownloadLinks();
   initScrollSpy();
   initSearch();
@@ -21,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCopyButtons();
   initBackToTop();
   initAnchorLinks();
+  initScrollReveal();
 });
 
 function initDownloadLinks() {
@@ -266,4 +270,129 @@ function initAnchorLinks() {
       }
     });
   });
+}
+
+/* ── 7. [RESTYLE] Dark / Light Theme Toggle ─────────────────────────────── */
+function initThemeToggle() {
+  const toggle = document.getElementById('theme-toggle');
+  const metaTheme = document.getElementById('meta-theme-color');
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute('data-theme', theme);
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#F5F1EA' : '#0E0E10');
+    }
+    if (toggle) {
+      const isLight = theme === 'light';
+      toggle.setAttribute('aria-pressed', String(isLight));
+      toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    if (persist) {
+      try { localStorage.setItem('macha_theme', theme); } catch (e) {}
+    }
+  }
+
+  const current = document.documentElement.getAttribute('data-theme') || 'dark';
+  applyTheme(current, false);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add('theme-ready');
+    });
+  });
+
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const active = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(active === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
+  if (window.matchMedia) {
+    const mql = window.matchMedia('(prefers-color-scheme: light)');
+    const onSystemChange = (e) => {
+      try {
+        if (!localStorage.getItem('macha_theme')) {
+          applyTheme(e.matches ? 'light' : 'dark', false);
+        }
+      } catch (err) {}
+    };
+    if (mql.addEventListener) {
+      mql.addEventListener('change', onSystemChange);
+    } else if (mql.addListener) {
+      mql.addListener(onSystemChange);
+    }
+  }
+}
+
+/* ── 8. [RESTYLE] Mobile Slide-Down Nav Menu ────────────────────────────── */
+function initMobileNav() {
+  const navbar = document.getElementById('navbar');
+  const toggle = document.getElementById('nav-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (!navbar || !toggle || !menu) return;
+
+  function setOpen(open) {
+    navbar.classList.toggle('nav-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  }
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!navbar.classList.contains('nav-open'));
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (navbar.classList.contains('nav-open') && !navbar.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && navbar.classList.contains('nav-open')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+/* ── 9. [RESTYLE] Staggered Scroll-Reveal Animations ────────────────────── */
+function initScrollReveal() {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+  const groups = [
+    document.querySelectorAll('.avatar-guide-card'),
+    document.querySelectorAll('.step-item'),
+    document.querySelectorAll('.feature-detail-card'),
+    document.querySelectorAll('.shortcut-card'),
+    document.querySelectorAll('.trouble-card'),
+    document.querySelectorAll('.faq-item')
+  ];
+
+  const targets = [];
+  groups.forEach(nodeList => {
+    nodeList.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-delay', `${Math.min(idx, 5) * 60}ms`);
+      targets.push(el);
+    });
+  });
+
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+  targets.forEach(el => observer.observe(el));
 }

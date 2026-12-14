@@ -8,23 +8,42 @@
   
   <!-- Open Graph / Meta -->
   <meta property="og:title" content="Macha — Your Expressive AI Companion" />
-  <meta property="og:description" content="Meet Macha, Cubee, and Onee — an expressive AI companion team docked on your desktop and phone. Download the beta." />
+  <meta property="og:description" content="Meet Macha, Cubee, and Onee — an expressive AI companion team docked on your desktop and phone. Download for Android and Windows." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/macha-face.png" />
+  <meta property="og:image" content="assets/macha-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Macha — Your Expressive AI Companion" />
   <meta name="twitter:description" content="Meet Macha — an expressive AI companion for Android and Windows." />
 
-  <!-- Favicon: Unified Avatar Cluster -->
-  <link rel="icon" type="image/svg+xml" href="assets/avatar-cluster.svg" />
+  <!-- [RESTYLE] Theme color & updated Google Fonts (Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono, Instrument Serif) -->
+  <meta name="theme-color" content="#0E0E10" id="meta-theme-color" />
 
-  <!-- Google Fonts: Bricolage Grotesque (800), DM Sans, Instrument Serif (Italic) -->
+  <!-- Favicon: Unified Avatar Cluster -->
+  <link rel="icon" type="image/png" href="assets/macha-logo.png" />
+
+  <!-- Google Fonts: Bricolage Grotesque (700/800), Plus Jakarta Sans, JetBrains Mono, Instrument Serif (Italic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@1&family=Noto+Sans+Kannada:wght@700;800&family=Noto+Sans+Telugu:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Kannada:wght@700;800&family=Noto+Sans+Telugu:wght@700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- [RESTYLE] Instant theme initialization (default dark, respect prefers-color-scheme, remember choice) -->
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('macha_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F5F1EA' : '#0E0E10');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=1795053970" />
+  <link rel="stylesheet" href="css/style.css?v=1797246600" />
   <script>
     // If already seen, reduced motion, or ?skip_loader param: skip immediately
     if (sessionStorage.getItem('macha_session_loaded') ||
@@ -51,11 +70,11 @@
 <body>
 
   <!-- ==============================================================
-       3D MATCHA CEREMONY LOADER
+       3D CEREMONY LOADER [RESTYLE: zero green]
   ============================================================== -->
   <aside id="loader" class="loader-overlay" role="dialog" aria-modal="true" aria-label="Welcome to Macha">
     <div class="startup-scene">
-      <!-- Ambient Matcha-Green Radial Glow -->
+      <!-- Subtle Coral Radial Glow -->
       <div class="startup-glow" aria-hidden="true"></div>
 
       <!-- Trio Avatar Stage: Centered, Large (30-40% viewport height) -->
@@ -70,11 +89,11 @@
                 <stop offset="100%" stop-color="#D84330"/>
               </linearGradient>
               <filter id="st-c-sh" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#050906" flood-opacity="0.45"/>
+                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0E0E10" flood-opacity="0.45"/>
               </filter>
             </defs>
             <g filter="url(#st-c-sh)">
-              <rect x="8" y="10" width="144" height="130" rx="38" fill="url(#st-c-grad)" stroke="#0A120D" stroke-width="5"/>
+              <rect x="8" y="10" width="144" height="130" rx="38" fill="url(#st-c-grad)" stroke="#0E0E10" stroke-width="5"/>
               <path d="M 24 22 C 35 15, 125 15, 136 22 C 140 32, 140 45, 136 50 C 110 38, 50 38, 24 50 Z" fill="rgba(255,255,255,0.18)"/>
               <g class="cubee-eyes av-eyes">
                 <rect x="36" y="66" width="32" height="14" rx="7" fill="#111316"/>
@@ -95,11 +114,11 @@
                 <stop offset="100%" stop-color="#C2CCE6"/>
               </linearGradient>
               <filter id="st-o-sh" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#050906" flood-opacity="0.45"/>
+                <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#0E0E10" flood-opacity="0.45"/>
               </filter>
             </defs>
             <g filter="url(#st-o-sh)">
-              <rect x="8" y="10" width="144" height="130" rx="44" fill="url(#st-o-grad)" stroke="#0A120D" stroke-width="5"/>
+              <rect x="8" y="10" width="144" height="130" rx="44" fill="url(#st-o-grad)" stroke="#0E0E10" stroke-width="5"/>
               <path d="M 26 22 C 40 16, 120 16, 134 22 C 138 30, 136 42, 132 48 C 105 38, 55 38, 28 48 Z" fill="rgba(255,255,255,0.35)"/>
               <g class="onee-eyes av-eyes">
                 <ellipse cx="50" cy="74" rx="10" ry="18" fill="#111316"/>
@@ -116,14 +135,14 @@
           <!-- Real Macha Left Hand -->
           <div class="macha-hand macha-hand-l" id="macha-hand-l" aria-hidden="true">
             <svg viewBox="0 0 44 44">
-              <circle cx="22" cy="22" r="18" fill="#FFFDFB" stroke="#0A120D" stroke-width="4"/>
+              <circle cx="22" cy="22" r="18" fill="#FFFDFB" stroke="#0E0E10" stroke-width="4"/>
             </svg>
           </div>
 
           <!-- Real Macha Right Hand (Waving peek) -->
           <div class="macha-hand macha-hand-r" id="macha-hand-r" aria-hidden="true">
             <svg viewBox="0 0 54 36">
-              <rect x="4" y="5" width="46" height="26" rx="13" fill="#FFFDFB" stroke="#0A120D" stroke-width="4"/>
+              <rect x="4" y="5" width="46" height="26" rx="13" fill="#FFFDFB" stroke="#0E0E10" stroke-width="4"/>
             </svg>
           </div>
 
@@ -134,11 +153,11 @@
                 <stop offset="100%" stop-color="#EBE3DB"/>
               </linearGradient>
               <filter id="st-m-sh" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#050906" flood-opacity="0.6"/>
+                <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#0E0E10" flood-opacity="0.6"/>
               </filter>
             </defs>
             <g filter="url(#st-m-sh)">
-              <rect x="8" y="10" width="144" height="130" rx="40" fill="url(#st-m-grad)" stroke="#0A120D" stroke-width="5"/>
+              <rect x="8" y="10" width="144" height="130" rx="40" fill="url(#st-m-grad)" stroke="#0E0E10" stroke-width="5"/>
               <path d="M 26 20 C 40 14, 120 14, 134 20 C 138 28, 136 38, 130 44 C 105 34, 55 34, 30 44 Z" fill="rgba(255,255,255,0.5)"/>
               
               <!-- Normal open pill eyes with eyelid blinks -->
@@ -170,7 +189,7 @@
         </p>
       </div>
 
-      <!-- Subtle 2px matcha progress line at bottom of viewport (no percentage numbers) -->
+      <!-- Subtle 3px coral progress line at bottom of viewport (no percentage numbers) -->
       <div class="startup-progress" aria-hidden="true">
         <div class="startup-progress-bar" id="startup-progress-bar"></div>
       </div>
@@ -184,47 +203,19 @@
   </aside>
 
   <!-- ==============================================================
-       STICKY BLURRED NAVBAR (Zero stray lines)
+       STICKY BLURRED NAVBAR [RESTYLE: theme toggle + mobile slide-down]
   ============================================================== -->
   <header id="navbar" class="navbar" aria-label="Main navigation">
     <div class="nav-container">
       <a href="#hero" class="nav-brand" aria-label="Macha home">
-        <!-- Reusable Mini Unified Avatar Stack as Logo -->
-        <div class="avatar-stack mini" aria-hidden="true">
-          <div class="avatar-card av-cubee">
-            <svg viewBox="0 0 160 150" class="av-svg">
-              <rect x="8" y="10" width="144" height="130" rx="38" fill="#E65C5C" stroke="#0A120D" stroke-width="6"/>
-              <g class="cubee-eyes av-eyes">
-                <rect x="36" y="66" width="32" height="14" rx="7" fill="#111316"/>
-                <rect x="92" y="66" width="32" height="14" rx="7" fill="#111316"/>
-              </g>
-            </svg>
-          </div>
-          <div class="avatar-card av-onee">
-            <svg viewBox="0 0 160 150" class="av-svg">
-              <rect x="8" y="10" width="144" height="130" rx="42" fill="#DBE2F5" stroke="#0A120D" stroke-width="6"/>
-              <g class="onee-eyes av-eyes">
-                <ellipse cx="50" cy="74" rx="10" ry="18" fill="#111316"/>
-                <ellipse cx="110" cy="74" rx="10" ry="18" fill="#111316"/>
-              </g>
-            </svg>
-          </div>
-          <div class="avatar-card av-macha">
-            <svg viewBox="0 0 160 150" class="av-svg">
-              <rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0A120D" stroke-width="6"/>
-              <g class="macha-eyes av-eyes">
-                <ellipse cx="54" cy="74" rx="13" ry="15" fill="#1A1412"/>
-                <ellipse cx="106" cy="74" rx="13" ry="15" fill="#1A1412"/>
-              </g>
-            </svg>
-          </div>
-        </div>
+        <img class="brand-logo" src="assets/macha-logo.png" alt="" width="68" height="34" />
         <span class="nav-title">Macha</span>
       </a>
 
-      <nav class="nav-menu" aria-label="Page sections">
+      <nav class="nav-menu" id="nav-menu" aria-label="Page sections">
         <a href="#features" class="nav-item">Features</a>
         <a href="#sync" class="nav-item">Ecosystem</a>
+        <a href="#macha-ai" class="nav-item">Macha AI</a>
         <a href="guide.html" class="nav-item">Guide</a>
         <a href="#download" class="nav-item">Download</a>
         <a href="https://github.com/dev-praj/Macha_by_Prajwal" target="_blank" rel="noopener noreferrer" class="nav-item nav-gh" aria-label="View source repository on GitHub">
@@ -234,7 +225,15 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#download" class="btn btn-coral btn-sm">Get Beta</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle dark or light theme" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="#download" class="btn btn-coral btn-sm">Get Macha</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -245,7 +244,7 @@
          HERO SECTION (Asymmetric Editorial Layout)
     ============================================================== -->
     <section id="hero" class="hero-section" aria-labelledby="hero-title">
-      <!-- Ambient Matcha-Green Aurora & Texture -->
+      <!-- Subtle Grain Texture (no green haze) -->
       <div class="hero-ambient" aria-hidden="true">
         <div class="ambient-glow glow-1"></div>
         <div class="ambient-glow glow-2"></div>
@@ -257,10 +256,12 @@
         
         <!-- Left Column: Editorial Headline & Actions -->
         <div class="hero-copy">
-          <div class="hero-badge-row">
-            <span class="badge-beta">Beta</span>
-            <span class="hero-beta-inline">Macha is currently in beta. Your feedback directly shapes each build.</span>
-          </div>
+          <!-- [MACHA AI] Small teaser in hero -->
+          <a href="#macha-ai" class="hero-ai-teaser">
+            <span class="teaser-badge">AI</span>
+            <span class="teaser-text">Macha AI &middot; 4B Gemma 3 model</span>
+            <span class="teaser-arrow" aria-hidden="true">&rarr;</span>
+          </a>
 
           <!-- Solid Cream Headline with Italic Serif 'a's (NO gradient text) -->
           <h1 id="hero-title" class="hero-title">
@@ -268,17 +269,17 @@
           </h1>
 
           <p class="hero-tagline">
-            An expressive AI companion docked right on your screen &mdash; listening, reacting, and thinking alongside you.
+            An <span class="hl-underline">expressive</span> AI companion docked <span class="hl-marker">right on your screen</span> &mdash; listening, reacting, and thinking alongside you.
           </p>
 
           <!-- Primary CTA Row (Coral dominant + Cream Outline) -->
           <div class="hero-cta-group" role="group" aria-label="Download Macha">
-            <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.apk" data-dl="android" rel="noopener" class="btn btn-coral btn-lg" id="hero-dl-android" aria-label="Download Macha for Android APK">
+            <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.apk" data-dl="android" rel="noopener" class="btn btn-coral btn-lg" id="hero-dl-android" aria-label="Download Macha for Android APK">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24A10.47 10.47 0 0 0 12 8c-1.53 0-2.98.35-4.47.91L5.65 5.67a.64.64 0 0 0-.83-.22c-.3.16-.42.54-.26.85L6.4 9.48A9.995 9.995 0 0 0 2 18h20c0-3.35-1.64-6.33-4.4-8.52zM8.5 15.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
               <span>Download for Android</span>
             </a>
 
-            <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.exe" data-dl="windows" rel="noopener" class="btn btn-outline btn-lg" id="hero-dl-windows" aria-label="Download Macha for Windows Installer">
+            <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.exe" data-dl="windows" rel="noopener" class="btn btn-outline btn-lg" id="hero-dl-windows" aria-label="Download Macha for Windows Installer">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.558 11.381 4.5v7.608H3V5.558ZM12.619 4.344 21 3v9.108h-8.381V4.344ZM3 13.108h8.381V20.5L3 19.442v-6.334ZM12.619 13.108H21V21l-8.381-1.157v-6.735Z"/></svg>
               <span>Download for Windows</span>
             </a>
@@ -301,9 +302,16 @@
           </a>
         </div>
 
-        <!-- Right Column: 3D Fanned Hand Avatar Stack -->
+        <!-- Right Column: 3D Fanned Hand Avatar Stack [RESTYLE: coral glow, floor shadow, sparkles] -->
         <div class="hero-stage">
           <div class="stage-glow" aria-hidden="true"></div>
+
+          <div class="stage-sparkles" aria-hidden="true">
+            <svg class="sparkle sparkle-coral" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z"/></svg>
+            <svg class="sparkle sparkle-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4L12 1z"/></svg>
+            <svg class="sparkle sparkle-lemon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6L22 9.4l-5.3 4.8 1.5 7-6.2-3.6L5.8 21.2l1.5-7L2 9.4l7.1-.8L12 2z"/></svg>
+            <svg class="sparkle sparkle-coral-sm" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="7"/></svg>
+          </div>
           
           <div id="hero-avatar-cluster" class="avatar-stack hero" aria-label="Interactive avatar trio: Cubee on left, Macha center, Onee on right">
             
@@ -316,7 +324,7 @@
                     <stop offset="100%" stop-color="#D84330"/>
                   </linearGradient>
                 </defs>
-                <rect x="8" y="10" width="144" height="130" rx="38" fill="url(#hero-c-grad)" stroke="#0A120D" stroke-width="5"/>
+                <rect x="8" y="10" width="144" height="130" rx="38" fill="url(#hero-c-grad)" stroke="#0E0E10" stroke-width="5"/>
                 <path d="M 24 22 C 35 15, 125 15, 136 22 C 140 32, 140 45, 136 50 C 110 38, 50 38, 24 50 Z" fill="rgba(255,255,255,0.18)"/>
                 <g class="cubee-eyes av-eyes">
                   <rect x="36" y="66" width="32" height="14" rx="7" fill="#111316"/>
@@ -336,7 +344,7 @@
                     <stop offset="100%" stop-color="#C2CCE6"/>
                   </linearGradient>
                 </defs>
-                <rect x="8" y="10" width="144" height="130" rx="44" fill="url(#hero-o-grad)" stroke="#0A120D" stroke-width="5"/>
+                <rect x="8" y="10" width="144" height="130" rx="44" fill="url(#hero-o-grad)" stroke="#0E0E10" stroke-width="5"/>
                 <path d="M 26 22 C 40 16, 120 16, 134 22 C 138 30, 136 42, 132 48 C 105 38, 55 38, 28 48 Z" fill="rgba(255,255,255,0.35)"/>
                 <g class="onee-eyes av-eyes">
                   <ellipse cx="50" cy="74" rx="10" ry="18" fill="#111316"/>
@@ -356,7 +364,7 @@
                     <stop offset="100%" stop-color="#EBE3DB"/>
                   </linearGradient>
                 </defs>
-                <rect x="8" y="10" width="144" height="130" rx="40" fill="url(#hero-m-grad)" stroke="#0A120D" stroke-width="5"/>
+                <rect x="8" y="10" width="144" height="130" rx="40" fill="url(#hero-m-grad)" stroke="#0E0E10" stroke-width="5"/>
                 <path d="M 26 20 C 40 14, 120 14, 134 20 C 138 28, 136 38, 130 44 C 105 34, 55 34, 30 44 Z" fill="rgba(255,255,255,0.5)"/>
                 <g class="macha-eyes av-eyes">
                   <ellipse cx="54" cy="74" rx="13" ry="15" fill="#1A1412"/>
@@ -369,6 +377,7 @@
 
           </div>
 
+          <div class="stage-floor-shadow" aria-hidden="true"></div>
           <p class="stage-hint">Hover to lift &middot; Eyes follow pointer</p>
         </div>
       </div>
@@ -381,7 +390,10 @@
       <div class="section-wrapper">
         
         <header class="section-header">
-          <span class="section-tag">Real Capabilities</span>
+          <div class="section-meta-row">
+            <span class="section-num" aria-hidden="true">01</span>
+            <span class="section-tag">Real Capabilities</span>
+          </div>
           <h2 id="features-title" class="section-title">Built for personality, engineered for flow</h2>
           <p class="section-sub">A desktop island and companion that actually lives inside your daily workflow &mdash; not another generic web tab.</p>
         </header>
@@ -522,15 +534,278 @@
     </section>
 
     <!-- ==============================================================
-         DOWNLOAD SECTION (Centered Balanced Grid)
+         ECOSYSTEM MARQUEE STRIP [RESTYLE: Marquee strip for ecosystem logos]
+    ============================================================== -->
+    <section class="ecosystem-band" aria-label="Supported ecosystem stack">
+      <div class="ecosystem-label">
+        <span class="ecosystem-label-dot" aria-hidden="true"></span>
+        <span>02 / Ecosystem</span>
+      </div>
+      <div class="marquee-viewport">
+        <div class="marquee-track">
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.558 11.381 4.5v7.608H3V5.558ZM12.619 4.344 21 3v9.108h-8.381V4.344ZM3 13.108h8.381V20.5L3 19.442v-6.334ZM12.619 13.108H21V21l-8.381-1.157v-6.735Z"/></svg>Windows 11</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24A10.47 10.47 0 0 0 12 8c-1.53 0-2.98.35-4.47.91L5.65 5.67a.64.64 0 0 0-.83-.22c-.3.16-.42.54-.26.85L6.4 9.48A9.995 9.995 0 0 0 2 18h20c0-3.35-1.64-6.33-4.4-8.52z"/></svg>Android 10+</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>Tauri</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><path d="M9 14c1 1.2 5 1.2 6 0"/></svg>Ollama</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>Whisper</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Claude Code</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>MediaPipe</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>OpenRouter</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>MIT Open Source</span>
+        </div>
+        <div class="marquee-track" aria-hidden="true">
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.558 11.381 4.5v7.608H3V5.558ZM12.619 4.344 21 3v9.108h-8.381V4.344ZM3 13.108h8.381V20.5L3 19.442v-6.334ZM12.619 13.108H21V21l-8.381-1.157v-6.735Z"/></svg>Windows 11</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24A10.47 10.47 0 0 0 12 8c-1.53 0-2.98.35-4.47.91L5.65 5.67a.64.64 0 0 0-.83-.22c-.3.16-.42.54-.26.85L6.4 9.48A9.995 9.995 0 0 0 2 18h20c0-3.35-1.64-6.33-4.4-8.52z"/></svg>Android 10+</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/></svg>Tauri</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9.5" cy="10" r="1"/><circle cx="14.5" cy="10" r="1"/><path d="M9 14c1 1.2 5 1.2 6 0"/></svg>Ollama</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>Whisper</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Claude Code</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>MediaPipe</span>
+          <span class="ecosystem-pill accent-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>OpenRouter</span>
+          <span class="ecosystem-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>MIT Open Source</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         [MACHA AI] SECTION: SMALL BRAIN. BIG ENERGY.
+    ============================================================== -->
+    <section id="macha-ai" class="macha-ai-section" aria-labelledby="macha-ai-title">
+      <div class="section-wrapper">
+
+        <div class="ai-header-wrap">
+          <header class="section-header">
+            <div class="section-meta-row">
+              <span class="section-num" aria-hidden="true">03</span>
+              <span class="section-tag">Macha AI</span>
+              <span class="badge-beta">BETA</span>
+            </div>
+            <h2 id="macha-ai-title" class="section-title">Small brain. Big energy.</h2>
+            <p class="section-sub">Macha AI runs on a lightweight model that stays fast without being heavy.</p>
+          </header>
+
+          <!-- Peeking Mascot -->
+          <div class="ai-peeking-mascot" aria-hidden="true">
+            <svg viewBox="0 0 160 150">
+              <rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0E0E10" stroke-width="5"/>
+              <path d="M 26 20 C 40 14, 120 14, 134 20 C 138 28, 136 38, 130 44 C 105 34, 55 34, 30 44 Z" fill="rgba(255,255,255,0.5)"/>
+              <ellipse cx="54" cy="74" rx="13" ry="15" fill="#1A1412"/>
+              <ellipse cx="106" cy="74" rx="13" ry="15" fill="#1A1412"/>
+              <circle cx="51" cy="70" r="2.5" fill="#FFFDFB"/>
+              <circle cx="103" cy="70" r="2.5" fill="#FFFDFB"/>
+            </svg>
+          </div>
+        </div>
+
+        <h3 class="ai-subhead">Why it&rsquo;s efficient</h3>
+
+        <!-- "Why it's efficient" Bento Grid -->
+        <div class="ai-bento-grid">
+
+          <!-- Large Card: Compact by design -->
+          <article class="ai-card ai-card-wide" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Model</span>
+              <h4 class="ai-card-title">Compact by design</h4>
+              <p class="ai-card-desc">Powered by a compact 4-billion-parameter model (Google&rsquo;s Gemma 3, instruction-tuned), efficient enough to run on modest GPU hardware.</p>
+            </div>
+            <div class="ai-bar-compare" aria-label="Generic comparison of compact and oversized models">
+              <div class="ai-bar-row">
+                <div class="ai-bar-label">
+                  <span class="tag-fast">Small &amp; fast</span>
+                  <span>4B Gemma 3</span>
+                </div>
+                <div class="ai-bar-track"><span class="ai-bar-fill fast"></span></div>
+              </div>
+              <div class="ai-bar-row">
+                <div class="ai-bar-label">
+                  <span class="tag-slow">Huge &amp; slow</span>
+                  <span>Oversized footprint</span>
+                </div>
+                <div class="ai-bar-track"><span class="ai-bar-fill slow"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Fast replies -->
+          <article class="ai-card ai-card-speed" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Chat</span>
+              <h4 class="ai-card-title">Fast replies</h4>
+              <p class="ai-card-desc">Quick, conversational answers designed to feel snappy from the first word.</p>
+            </div>
+            <div class="ai-speed-demo">
+              <div class="ai-big-metric">
+                <!-- TODO: replace with measured value -->
+                <span class="ai-counter" data-measure-counter>[MEASURE]</span><span class="ai-unit">s</span>
+              </div>
+              <span class="ai-metric-caption">Time to first word</span>
+            </div>
+          </article>
+
+          <!-- Card: Always current (Live web search) -->
+          <article class="ai-card" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Live Web Search</span>
+              <h4 class="ai-card-title">Always current</h4>
+              <p class="ai-card-desc">Can look things up on the web and answer using current information.</p>
+            </div>
+            <div class="ai-search-mock" aria-hidden="true">
+              <div class="ai-search-bar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>Searching current web&hellip;</span>
+              </div>
+              <div class="ai-search-hit">
+                <span class="ai-skel short"></span>
+                <span class="ai-skel long"></span>
+              </div>
+              <div class="ai-search-hit">
+                <span class="ai-skel short"></span>
+                <span class="ai-skel long"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Sees images (Vision) -->
+          <article class="ai-card" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Vision</span>
+              <h4 class="ai-card-title">Sees images</h4>
+              <p class="ai-card-desc">Can look at an image and explain what is in it.</p>
+            </div>
+            <div class="ai-vision-mock" aria-hidden="true">
+              <div class="ai-vision-frame">
+                <svg viewBox="0 0 120 72" fill="none">
+                  <rect width="120" height="72" rx="8" fill="#17171A"/>
+                  <circle cx="88" cy="22" r="10" fill="#E6FF4D"/>
+                  <path d="M10 62 L44 26 L70 50 L88 36 L112 62 Z" fill="#FF5A4E"/>
+                </svg>
+                <span class="ai-vision-label">Image</span>
+              </div>
+              <span class="ai-vision-arrow">&rarr;</span>
+              <div class="ai-vision-output">
+                <span>&ldquo;Warm coral hills beneath a bright sun.&rdquo;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: Makes images (Generation) -->
+          <article class="ai-card" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Image Generation</span>
+              <h4 class="ai-card-title">Makes images</h4>
+              <p class="ai-card-desc">Can create images from a text description.</p>
+            </div>
+            <div class="ai-imggen-mock" aria-hidden="true">
+              <div class="ai-prompt-pill">&ldquo;Playful mascot card in coral and blue&rdquo;</div>
+              <div class="ai-art-canvas">
+                <svg viewBox="0 0 220 72" fill="none">
+                  <rect width="220" height="72" fill="#151517"/>
+                  <circle cx="44" cy="20" r="14" fill="#4C6FFF" opacity="0.85"/>
+                  <rect x="82" y="12" width="56" height="48" rx="14" fill="#FFFDFB" stroke="#0E0E10" stroke-width="3"/>
+                  <ellipse cx="101" cy="36" rx="4.5" ry="5.5" fill="#1A1412"/>
+                  <ellipse cx="119" cy="36" rx="4.5" ry="5.5" fill="#1A1412"/>
+                  <circle cx="176" cy="50" r="16" fill="#FF5A4E"/>
+                  <path d="M174 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2 2-5z" fill="#E6FF4D"/>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card: PDF reading (Coming soon) -->
+          <article class="ai-card ai-card-full" tabindex="0">
+            <div class="ai-card-top">
+              <span class="ai-card-tag">Documents</span>
+              <h4 class="ai-card-title">PDF reading</h4>
+              <p class="ai-card-desc">Read and ask questions about PDFs directly inside Macha AI.</p>
+            </div>
+            <span class="badge-coming-soon">Coming soon</span>
+          </article>
+
+        </div>
+
+        <!-- "Try it" Interactive Prompt Strip -->
+        <div class="ai-try-strip" aria-label="Sample prompts preview">
+          <div class="ai-try-left">
+            <span class="ai-try-label">Try it</span>
+            <div class="ai-chip-row" role="group" aria-label="Sample Macha AI prompts">
+              <button type="button" class="ai-prompt-chip active" aria-pressed="true" data-ai-prompt="explain">Explain this in simple words</button>
+              <button type="button" class="ai-prompt-chip" aria-pressed="false" data-ai-prompt="trending">What&rsquo;s trending today?</button>
+              <button type="button" class="ai-prompt-chip" aria-pressed="false" data-ai-prompt="photo">Describe this photo</button>
+            </div>
+          </div>
+
+          <div class="ai-reply-bubble" role="status" aria-live="polite">
+            <div class="ai-reply-avatar" aria-hidden="true">
+              <svg viewBox="0 0 160 150">
+                <rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0E0E10" stroke-width="6"/>
+                <ellipse cx="54" cy="74" rx="13" ry="15" fill="#1A1412"/>
+                <ellipse cx="106" cy="74" rx="13" ry="15" fill="#1A1412"/>
+              </svg>
+            </div>
+            <div class="ai-reply-content">
+              <span id="ai-reply-text">Macha AI uses Google&rsquo;s instruction-tuned 4B Gemma 3 model for fast, conversational answers on modest GPU hardware.</span><span class="ai-typing-cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- JetBrains Mono Performance Table -->
+        <div class="ai-perf-wrap">
+          <div class="ai-perf-head">
+            <h3 class="ai-perf-title">Measured performance</h3>
+            <span class="ai-card-tag">Test metrics</span>
+          </div>
+          <div class="ai-perf-table-scroll">
+            <table class="ai-perf-table">
+              <thead>
+                <tr>
+                  <th scope="col">Capability</th>
+                  <th scope="col">Measured Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Time to first word</td>
+                  <td><!-- TODO: replace with measured value --><span class="ai-measure">[MEASURE]</span> s</td>
+                </tr>
+                <tr>
+                  <td>Typical reply speed</td>
+                  <td><!-- TODO: replace with measured value --><span class="ai-measure">[MEASURE]</span> tokens/sec</td>
+                </tr>
+                <tr>
+                  <td>Web-search answer</td>
+                  <td><!-- TODO: replace with measured value --><span class="ai-measure">[MEASURE]</span> s</td>
+                </tr>
+                <tr>
+                  <td>Image understanding</td>
+                  <td><!-- TODO: replace with measured value --><span class="ai-measure">[MEASURE]</span> s</td>
+                </tr>
+                <tr>
+                  <td>Image generation</td>
+                  <td><!-- TODO: replace with measured value --><span class="ai-measure">[MEASURE]</span> s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ai-perf-footnote">Measured on our test setup; results vary with load and network.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         DOWNLOAD SECTION [RESTYLE: Full-width bold band]
     ============================================================== -->
     <section id="download" class="download-section" aria-labelledby="download-title">
       <div class="section-wrapper">
         
         <div class="download-panel">
           <header class="section-header text-center">
-            <span class="section-tag">Direct Downloads</span>
-            <h2 id="download-title" class="section-title">Get Macha Beta</h2>
+            <div class="section-meta-row">
+              <span class="section-num" aria-hidden="true">04</span>
+              <span class="section-tag">Direct Downloads</span>
+            </div>
+            <h2 id="download-title" class="section-title">Get Macha</h2>
             <p class="section-sub">Direct binaries for your workstation and phone. No store redirects, no waitlists.</p>
           </header>
 
@@ -545,7 +820,7 @@
               <p class="dl-meta">Direct APK package &middot; Android 10+</p>
               <p class="dl-copy">Full companion mode with background push sync, mic dictation, and voice conversation.</p>
               <div class="dl-action">
-                <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.apk" data-dl="android" rel="noopener" class="btn btn-coral btn-block" id="dl-apk-btn" aria-label="Download Macha.apk for Android">
+                <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.apk" data-dl="android" rel="noopener" class="btn btn-coral btn-block" id="dl-apk-btn" aria-label="Download Macha.apk for Android">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24A10.47 10.47 0 0 0 12 8c-1.53 0-2.98.35-4.47.91L5.65 5.67a.64.64 0 0 0-.83-.22c-.3.16-.42.54-.26.85L6.4 9.48A9.995 9.995 0 0 0 2 18h20c0-3.35-1.64-6.33-4.4-8.52zM8.5 15.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
                   <span>Download APK</span>
                 </a>
@@ -562,7 +837,7 @@
               <p class="dl-meta">Desktop installer &middot; Windows 10/11</p>
               <p class="dl-copy">Floating Dynamic Island, gesture mouse support, local Whisper transcription, and global hotkeys.</p>
               <div class="dl-action">
-                <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.exe" data-dl="windows" rel="noopener" class="btn btn-coral btn-block" id="dl-exe-btn" aria-label="Download Macha.exe for Windows">
+                <a href="https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.exe" data-dl="windows" rel="noopener" class="btn btn-outline btn-block" id="dl-exe-btn" aria-label="Download Macha.exe for Windows">
                   <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.558 11.381 4.5v7.608H3V5.558ZM12.619 4.344 21 3v9.108h-8.381V4.344ZM3 13.108h8.381V20.5L3 19.442v-6.334ZM12.619 13.108H21V21l-8.381-1.157v-6.735Z"/></svg>
                   <span>Download Installer</span>
                 </a>
@@ -589,17 +864,7 @@
     <div class="footer-container">
       
       <div class="footer-brand-col">
-        <div class="avatar-stack mini" aria-hidden="true">
-          <div class="avatar-card av-cubee">
-            <svg viewBox="0 0 160 150" class="av-svg"><rect x="8" y="10" width="144" height="130" rx="38" fill="#E65C5C" stroke="#0A120D" stroke-width="6"/></svg>
-          </div>
-          <div class="avatar-card av-onee">
-            <svg viewBox="0 0 160 150" class="av-svg"><rect x="8" y="10" width="144" height="130" rx="42" fill="#DBE2F5" stroke="#0A120D" stroke-width="6"/></svg>
-          </div>
-          <div class="avatar-card av-macha">
-            <svg viewBox="0 0 160 150" class="av-svg"><rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0A120D" stroke-width="6"/></svg>
-          </div>
-        </div>
+        <img class="brand-logo" src="assets/macha-logo.png" alt="" width="84" height="40" />
         <span class="footer-title">Macha</span>
         <p class="footer-tagline">Your expressive AI companion &mdash; always by your side.</p>
       </div>
@@ -631,7 +896,7 @@
   <div id="toast" class="toast-container" role="status" aria-live="polite" aria-atomic="true">
     <div class="toast-avatar" aria-hidden="true">
       <svg viewBox="0 0 160 150" width="22" height="20">
-        <rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0A120D" stroke-width="6"/>
+        <rect x="8" y="10" width="144" height="130" rx="40" fill="#FFFDFB" stroke="#0E0E10" stroke-width="6"/>
         <ellipse cx="54" cy="74" rx="13" ry="15" fill="#1A1412"/>
         <ellipse cx="106" cy="74" rx="13" ry="15" fill="#1A1412"/>
       </svg>
@@ -640,13 +905,13 @@
   </div>
 
   <!-- ==============================================================
-       CUSTOM CURSOR (Matcha Spotlight + Precision Ring)
+       CUSTOM CURSOR (Hidden via CSS; preserved for script compatibility)
   ============================================================== -->
   <div id="cursor-spotlight" class="cursor-spotlight" aria-hidden="true"></div>
   <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
   <!-- Scripts -->
-  <script src="js/main.js?v=1795053970" defer></script>
+  <script src="js/main.js?v=1797246600" defer></script>
 
 </body>
 </html>

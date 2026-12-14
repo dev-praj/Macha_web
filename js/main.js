@@ -4,17 +4,18 @@
    - Real App Gaze Tracking (lookX * 14px, lookY * -10px) across all avatars
    - 3D Hand-of-Cards Avatar Stack with Parallax & Hover Physics
    - Interactive Bento Demos (Screen Island State Switcher, Audio Waveform)
-   - Dual-Layer Custom Cursor (Matcha Spotlight)
+   - [RESTYLE] Theme Toggle (dark default / prefers-color-scheme), Mobile Drawer,
+               Staggered Scroll Reveals & Updated Island Status Colors (zero green)
    - Download Toast Notifications & Accessibility Fallbacks
    ========================================================================== */
 
 'use strict';
 
 (function () {
-  // ── Central Download Links (GitHub Releases beta tag) ───────────────────
+  // ── Central Download Links (GitHub Releases stable tag) ─────────────────
   const DOWNLOADS = {
-    windows: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.exe',
-    android: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/beta/macha.apk',
+    windows: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.exe',
+    android: 'https://github.com/dev-praj/Macha_by_Prajwal/releases/download/stable/macha.apk',
     releases: 'https://github.com/dev-praj/Macha_by_Prajwal/releases'
   };
 
@@ -311,11 +312,12 @@
     const dot = document.querySelector('.state-dot');
     if (!btns.length || !stateText) return;
 
+    // [RESTYLE] Zero green dot colors matching new palette
     const states = {
-      idle:     { label: 'Listening for tasks…',   dotColor: '#8DBF5A' },
-      thinking: { label: 'Thinking deeply…',       dotColor: '#FF9A8B' },
-      working:  { label: 'Working on it…',         dotColor: '#FF6A57' },
-      happy:    { label: 'Done! Great work! ✓',    dotColor: '#B9DE82' },
+      idle:     { label: 'Listening for tasks…',   dotColor: 'var(--blue)' },
+      thinking: { label: 'Thinking deeply…',       dotColor: 'var(--lemon)' },
+      working:  { label: 'Working on it…',         dotColor: 'var(--coral)' },
+      happy:    { label: 'Done! Great work! ✓',    dotColor: 'var(--lemon)' },
     };
 
     btns.forEach(btn => {
@@ -370,12 +372,227 @@
     const nav = document.getElementById('navbar');
     if (!nav) return;
     window.addEventListener('scroll', () => {
-      nav.classList.toggle('scrolled', window.scrollY > 40);
+      nav.classList.toggle('scrolled', window.scrollY > 24);
     }, { passive: true });
+  }
+
+  // ── 8. [RESTYLE] Dark / Light Theme Toggle ───────────────────────────────
+  function initThemeToggle() {
+    const toggle = document.getElementById('theme-toggle');
+    const metaTheme = document.getElementById('meta-theme-color');
+
+    function applyTheme(theme, persist) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (metaTheme) {
+        metaTheme.setAttribute('content', theme === 'light' ? '#F5F1EA' : '#0E0E10');
+      }
+      if (toggle) {
+        const isLight = theme === 'light';
+        toggle.setAttribute('aria-pressed', String(isLight));
+        toggle.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+      }
+      if (persist) {
+        try { localStorage.setItem('macha_theme', theme); } catch (e) {}
+      }
+    }
+
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(current, false);
+
+    // Enable 250ms transition after first paint to avoid load flash
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add('theme-ready');
+      });
+    });
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const active = document.documentElement.getAttribute('data-theme') || 'dark';
+        applyTheme(active === 'light' ? 'dark' : 'light', true);
+      });
+    }
+
+    if (window.matchMedia) {
+      const mql = window.matchMedia('(prefers-color-scheme: light)');
+      const onSystemChange = (e) => {
+        try {
+          if (!localStorage.getItem('macha_theme')) {
+            applyTheme(e.matches ? 'light' : 'dark', false);
+          }
+        } catch (err) {}
+      };
+      if (mql.addEventListener) {
+        mql.addEventListener('change', onSystemChange);
+      } else if (mql.addListener) {
+        mql.addListener(onSystemChange);
+      }
+    }
+  }
+
+  // ── 9. [RESTYLE] Mobile Slide-Down Nav Menu ──────────────────────────────
+  function initMobileNav() {
+    const navbar = document.getElementById('navbar');
+    const toggle = document.getElementById('nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    if (!navbar || !toggle || !menu) return;
+
+    function setOpen(open) {
+      navbar.classList.toggle('nav-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!navbar.classList.contains('nav-open'));
+    });
+
+    menu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navbar.classList.contains('nav-open') && !navbar.contains(e.target)) {
+        setOpen(false);
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navbar.classList.contains('nav-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  // ── 10. [RESTYLE] Staggered Scroll-Reveal Animations ─────────────────────
+  function initScrollReveal() {
+    if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+    const groups = [
+      document.querySelectorAll('.section-header'),
+      document.querySelectorAll('.bento-card'),
+      document.querySelectorAll('.ai-card'),
+      document.querySelectorAll('.ai-try-strip'),
+      document.querySelectorAll('.ai-perf-wrap'),
+      document.querySelectorAll('.download-card')
+    ];
+
+    const targets = [];
+    groups.forEach(nodeList => {
+      nodeList.forEach((el, idx) => {
+        el.classList.add('reveal');
+        el.style.setProperty('--reveal-delay', `${Math.min(idx, 5) * 70}ms`);
+        targets.push(el);
+      });
+    });
+
+    const peeking = document.querySelector('.ai-peeking-mascot');
+    if (peeking) targets.push(peeking);
+
+    if (!targets.length) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+    targets.forEach(el => observer.observe(el));
+  }
+
+  // ── 11. [MACHA AI] Try-It Prompt Typing & Measure Counter ────────────────
+  function initMachaAISection() {
+    // Interactive "Try it" sample prompt replies (strictly factual, no invented stats)
+    const chips = document.querySelectorAll('.ai-prompt-chip');
+    const replyEl = document.getElementById('ai-reply-text');
+    const replies = {
+      explain: "Macha AI uses Google's instruction-tuned 4B Gemma 3 model for fast, conversational answers on modest GPU hardware.",
+      trending: "Live web search looks things up on the web and answers using current information.",
+      photo: "Vision inspects the image you share and explains clearly what is in it."
+    };
+
+    let typeTimer = null;
+
+    function showReply(key, animate) {
+      if (!replyEl) return;
+      const text = replies[key] || replies.explain;
+      if (typeTimer) clearInterval(typeTimer);
+
+      if (reducedMotion || !animate) {
+        replyEl.textContent = text;
+        return;
+      }
+
+      replyEl.textContent = '';
+      let i = 0;
+      typeTimer = setInterval(() => {
+        i += 2;
+        replyEl.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          clearInterval(typeTimer);
+          typeTimer = null;
+        }
+      }, 16);
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
+        showReply(chip.dataset.aiPrompt, true);
+      });
+    });
+
+    // Count-up animation once [MEASURE] is replaced with a numeric value
+    const counters = document.querySelectorAll('[data-measure-counter]');
+    counters.forEach(el => {
+      const raw = el.textContent.trim();
+      if (!/^\d+(\.\d+)?$/.test(raw)) return; // Preserve [MEASURE] placeholder cleanly
+      const target = parseFloat(raw);
+      const decimals = (raw.split('.')[1] || '').length;
+
+      const runCount = () => {
+        if (reducedMotion) {
+          el.textContent = target.toFixed(decimals);
+          return;
+        }
+        const start = performance.now();
+        const duration = 700;
+        const step = (now) => {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (progress < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          if (entries.some(e => e.isIntersecting)) {
+            runCount();
+            io.disconnect();
+          }
+        }, { threshold: 0.3 });
+        io.observe(el);
+      } else {
+        runCount();
+      }
+    });
   }
 
   // ── Init All ─────────────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggle();
+    initMobileNav();
     initCursor();
     initStartupAnimation();
     initHeroAvatars();
@@ -383,6 +600,8 @@
     initDownloadLinks();
     initToast();
     initNavbar();
+    initScrollReveal();
+    initMachaAISection();
   });
 
 })();
