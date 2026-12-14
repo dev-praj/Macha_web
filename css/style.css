@@ -2102,7 +2102,7 @@ html.loader-active body {
   flex-shrink: 0;
 }
 
-/* Card 1: Animated Comparison Bar ("small and fast" vs "huge and slow") */
+/* [CLEANUP] Compact model card comparison */
 .ai-bar-compare {
   background: var(--surface-2);
   border: 1px solid var(--border);
@@ -2133,10 +2133,6 @@ html.loader-active body {
   color: var(--coral-text);
 }
 
-.ai-bar-label .tag-slow {
-  color: var(--muted);
-}
-
 .ai-bar-track {
   width: 100%;
   height: 14px;
@@ -2159,77 +2155,9 @@ html.loader-active body {
   animation: aiBarSnap 2.4s var(--ease-smooth) infinite alternate;
 }
 
-.ai-bar-fill.slow {
-  width: 88%;
-  background-color: var(--muted);
-  opacity: 0.55;
-  animation: aiBarCrawl 4.4s ease-in-out infinite alternate;
-}
-
 @keyframes aiBarSnap {
   0%   { width: 18%; }
   45%, 100% { width: 34%; }
-}
-
-@keyframes aiBarCrawl {
-  0%   { width: 22%; }
-  100% { width: 92%; }
-}
-
-/* Card 2: Big [MEASURE] Time-to-first-word Display */
-.ai-speed-demo {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 1.5rem 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.5rem;
-}
-
-.ai-big-metric {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--text);
-  line-height: 1.05;
-}
-
-.ai-counter {
-  font-size: clamp(1.85rem, 3.4vw, 2.5rem);
-  letter-spacing: -0.04em;
-  color: var(--coral-text);
-}
-
-.ai-unit {
-  font-size: 1.05rem;
-  color: var(--muted);
-}
-
-.ai-metric-caption {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.ai-measure {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  background-color: var(--surface);
-  color: var(--text);
-  border: 1.5px dashed var(--coral);
-  padding: 0.08em 0.45em;
-  border-radius: var(--radius-xs);
-}
-
-.ai-counter.ai-measure,
-.ai-counter .ai-measure {
-  color: var(--text);
-  font-size: clamp(1.45rem, 2.6vw, 2rem);
 }
 
 /* Card 3: Live Web Search Mock */
@@ -2394,7 +2322,7 @@ html.loader-active body {
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 1.75rem 2rem;
-  margin-bottom: 2.5rem;
+  margin-bottom: 0;
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   align-items: center;
@@ -2484,77 +2412,6 @@ html.loader-active body {
   50% { opacity: 0; }
 }
 
-/* 4. JetBrains Mono Performance Table */
-.ai-perf-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 24px;
-  padding: 1.75rem 2rem;
-}
-
-.ai-perf-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-bottom: 1.15rem;
-}
-
-.ai-perf-title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.ai-perf-table-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-}
-
-.ai-perf-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  text-align: left;
-}
-
-.ai-perf-table th {
-  background: var(--surface);
-  padding: 0.8rem 1.15rem;
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  border-bottom: 1px solid var(--border);
-}
-
-.ai-perf-table td {
-  padding: 0.85rem 1.15rem;
-  color: var(--text);
-  border-bottom: 1px solid var(--border);
-}
-
-.ai-perf-table tr:last-child td {
-  border-bottom: none;
-}
-
-.ai-perf-table td:last-child {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.ai-perf-footnote {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 0.9rem;
-}
-
 @media (max-width: 960px) {
   .ai-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2586,7 +2443,6 @@ html.loader-active body {
     margin-top: -1rem;
   }
   .ai-try-strip,
-  .ai-perf-wrap,
   .ai-card {
     padding: 1.4rem 1.15rem;
   }
@@ -2596,41 +2452,6 @@ html.loader-active body {
   .ai-vision-arrow {
     transform: rotate(90deg);
     justify-self: center;
-  }
-  .ai-perf-table th,
-  .ai-perf-table td {
-    padding: 0.7rem 0.8rem;
-    font-size: 0.76rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .ai-perf-table thead {
-    display: none;
-  }
-  .ai-perf-table,
-  .ai-perf-table tbody,
-  .ai-perf-table tr,
-  .ai-perf-table td {
-    display: block;
-    width: 100%;
-  }
-  .ai-perf-table tr {
-    padding: 0.75rem 0.9rem;
-    border-bottom: 1px solid var(--border);
-  }
-  .ai-perf-table tr:last-child {
-    border-bottom: none;
-  }
-  .ai-perf-table td {
-    padding: 0.15rem 0;
-    border-bottom: none;
-    text-align: left !important;
-    white-space: normal !important;
-  }
-  .ai-perf-table td:first-child {
-    color: var(--muted);
-    font-size: 0.75rem;
   }
 }
 

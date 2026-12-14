@@ -474,7 +474,6 @@
       document.querySelectorAll('.bento-card'),
       document.querySelectorAll('.ai-card'),
       document.querySelectorAll('.ai-try-strip'),
-      document.querySelectorAll('.ai-perf-wrap'),
       document.querySelectorAll('.download-card')
     ];
 
@@ -504,9 +503,9 @@
     targets.forEach(el => observer.observe(el));
   }
 
-  // ── 11. [MACHA AI] Try-It Prompt Typing & Measure Counter ────────────────
+  // ── 11. [MACHA AI] Try-It Prompt Typing ──────────────────────────────────
   function initMachaAISection() {
-    // Interactive "Try it" sample prompt replies (strictly factual, no invented stats)
+    // Interactive "Try it" sample prompt replies (no performance metrics).
     const chips = document.querySelectorAll('.ai-prompt-chip');
     const replyEl = document.getElementById('ai-reply-text');
     const replies = {
@@ -551,42 +550,6 @@
       });
     });
 
-    // Count-up animation once [MEASURE] is replaced with a numeric value
-    const counters = document.querySelectorAll('[data-measure-counter]');
-    counters.forEach(el => {
-      const raw = el.textContent.trim();
-      if (!/^\d+(\.\d+)?$/.test(raw)) return; // Preserve [MEASURE] placeholder cleanly
-      const target = parseFloat(raw);
-      const decimals = (raw.split('.')[1] || '').length;
-
-      const runCount = () => {
-        if (reducedMotion) {
-          el.textContent = target.toFixed(decimals);
-          return;
-        }
-        const start = performance.now();
-        const duration = 700;
-        const step = (now) => {
-          const progress = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = (target * eased).toFixed(decimals);
-          if (progress < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-      };
-
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((entries) => {
-          if (entries.some(e => e.isIntersecting)) {
-            runCount();
-            io.disconnect();
-          }
-        }, { threshold: 0.3 });
-        io.observe(el);
-      } else {
-        runCount();
-      }
-    });
   }
 
   // ── Init All ─────────────────────────────────────────────────────────────
